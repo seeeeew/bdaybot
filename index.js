@@ -35,6 +35,13 @@ async function help(message) {
 		name: `__${category}:__`,
 		value: entries.map(([command, description]) => `\`${prefix}${command}\` – ${description}`).join("\n")
 	}});
+	const alertTime = GuildConfig.get(guild_id, "alert_time") || "00:00";
+	const timezone = GuildConfig.get(guild_id, "timezone") || Intl.DateTimeFormat().resolvedOptions().timeZone;
+	const nextAlert = Scheduler.schedulers[guild_id]?.nextAlert();
+	fields.push({
+		name: "__Birthday Alert Schedule:__",
+		value: `Daily at ${alertTime} (${timezone})` + (nextAlert ? `\nNext: <t:${Math.floor(nextAlert.getTime() / 1000)}:F>` : "")
+	});
 	const avatarURL = client.user.avatarURL();
 	const nickname = (await message.guild.members.fetchMe()).displayName;
 	const embed = {

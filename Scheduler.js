@@ -39,6 +39,9 @@ function Scheduler(guild_id) {
 		[timeRule.hour, timeRule.minute] = time.split(":").map(part => part * 1);
 		timeJob.reschedule(timeRule);
 	}
+	function nextAlert() {
+		return timeJob?.nextInvocation();
+	}
 	function destroy() {
 		timeJob.cancel();
 		midnightJob.cancel();
@@ -48,6 +51,7 @@ function Scheduler(guild_id) {
 		init,
 		setTimezone,
 		setTime,
+		nextAlert,
 		destroy
 	}
 }
