@@ -67,6 +67,9 @@ function bdayCmd(message, input) {
 		case "next":
 			bdayNext(message);
 			break;
+		case "help":
+			help(message);
+			break;
 	}
 }
 function bdaySet(message, input) {
